@@ -207,7 +207,7 @@ export default function App() {
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>
-            Rota H-2 · Ferramenta informativa de apoio à busca no portal oficial{' '}
+            Rota H-2 · Ferramenta independente de pesquisa e planejamento. Não é agência de emprego, escritório de imigração ou órgão governamental.{' '}
             <a
               href="https://seasonaljobs.dol.gov/"
               target="_blank"
