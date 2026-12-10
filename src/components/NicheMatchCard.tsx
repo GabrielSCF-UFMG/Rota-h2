@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  BookmarkPlus,
   Calculator,
   Check,
   CheckCircle2,
@@ -29,6 +30,7 @@ interface NicheMatchCardProps {
   isSelectedInSimulator: boolean;
   onSimulate: (match: NicheMatch) => void;
   onPickEtaCase?: (caseNumber: string, jobTitle: string) => void;
+  onSaveOpportunity?: (job: DolSampleJob) => void;
 }
 
 function formatWageLabel(job: DolSampleJob): string {
@@ -49,6 +51,7 @@ export const NicheMatchCard: React.FC<NicheMatchCardProps> = ({
   isSelectedInSimulator,
   onSimulate,
   onPickEtaCase,
+  onSaveOpportunity,
 }) => {
   const [selectedStateName, setSelectedStateName] = useState<string>(() =>
     match.recommendedStateCode ? match.recommendedStateName : ''
@@ -387,16 +390,28 @@ export const NicheMatchCard: React.FC<NicheMatchCardProps> = ({
                         </div>
                       </div>
 
-                      {job.caseNumber && onPickEtaCase && (
-                        <button
-                          type="button"
-                          onClick={() => onPickEtaCase(job.caseNumber, job.jobTitle)}
-                          className="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-800 whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
-                        >
-                          <Mail className="w-3 h-3 text-blue-700" />
-                          Usar ETA no e-mail
-                        </button>
-                      )}
+                      <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+                        {job.caseNumber && onPickEtaCase && (
+                          <button
+                            type="button"
+                            onClick={() => onPickEtaCase(job.caseNumber, job.jobTitle)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-800 whitespace-nowrap cursor-pointer"
+                          >
+                            <Mail className="w-3 h-3 text-blue-700" />
+                            Usar ETA no e-mail
+                          </button>
+                        )}
+                        {onSaveOpportunity && (
+                          <button
+                            type="button"
+                            onClick={() => onSaveOpportunity(job)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[11px] font-semibold text-blue-800 whitespace-nowrap cursor-pointer"
+                          >
+                            <BookmarkPlus className="w-3 h-3" />
+                            Salvar vaga
+                          </button>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
