@@ -388,6 +388,8 @@ export const NicheMatchCard: React.FC<NicheMatchCardProps> = ({
                           {job.beginDate ? ` · Início: ${job.beginDate}` : ''}
                           {job.caseNumber ? ` · ETA: ${job.caseNumber}` : ''}
                         </div>
+                        {job.socTitle && <p className="text-[11px] text-slate-600 mt-1">Classificação: {job.socTitle}</p>}
+                        {job.jobDuties && <p className="text-xs text-slate-600 mt-1 leading-relaxed">{job.jobDuties}</p>}
                       </div>
 
                       <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
