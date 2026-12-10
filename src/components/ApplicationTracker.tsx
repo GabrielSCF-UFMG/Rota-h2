@@ -12,6 +12,8 @@ export interface TrackedOpportunity {
   id: string;
   caseNumber: string;
   jobTitle: string;
+  jobDuties: string;
+  socTitle: string;
   employerName: string;
   city: string;
   state: string;
@@ -88,6 +90,8 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
                 <div className="min-w-0">
                   <h3 className="font-semibold text-slate-900">{job.jobTitle}</h3>
                   <p className="text-sm text-slate-700 mt-0.5">{job.employerName}</p>
+                  {job.socTitle && <p className="text-xs text-slate-500 mt-1">Classificação ocupacional: {job.socTitle}</p>}
+                  {job.jobDuties && <p className="text-xs text-slate-600 mt-2 leading-relaxed">{job.jobDuties}</p>}
                   <p className="text-xs text-slate-500 mt-1">
                     {[job.city, job.state].filter(Boolean).join(', ') || 'Local de trabalho não informado'}
                     {' · '}{wageLabel(job)}
