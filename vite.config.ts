@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project from /Rota-h2/; AI Studio keeps the root path.
+    base: process.env.GITHUB_PAGES === 'true' ? '/Rota-h2/' : '/',
     plugins: [
       react(),
       tailwindcss(),
