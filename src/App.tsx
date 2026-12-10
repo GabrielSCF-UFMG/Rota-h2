@@ -130,6 +130,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      {import.meta.env.VITE_STATIC_PREVIEW === 'true' && (
+        <div className="no-print border-b border-amber-300 bg-amber-50 px-4 py-3 text-center text-xs sm:text-sm text-amber-900">
+          Prévia no GitHub Pages: esta versão permite avaliar a interface e o fluxo. A consulta dinâmica de vagas do DOL depende do servidor do Google AI Studio e não funciona nesta hospedagem estática.
+        </div>
+      )}
+
       <Header
         viewMode={funnel.viewMode}
         currentStep={funnel.currentStep}
@@ -207,7 +213,7 @@ export default function App() {
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>
-            Rota H-2 · Ferramenta informativa de apoio à busca no portal oficial{' '}
+            Rota H-2 · Ferramenta independente de pesquisa e planejamento. Não é agência de emprego, escritório de imigração ou órgão governamental.{' '}
             <a
               href="https://seasonaljobs.dol.gov/"
               target="_blank"

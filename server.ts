@@ -12,7 +12,7 @@ const DOL_SEARCH_FIELDS =
   'job_title, job_duties, soc_code_id, soc_title, case_number, worksite_city, worksite_state, employer_business_name, employer_trade_name';
 
 const DOL_SELECT_FIELDS =
-  'active,case_number,job_title,begin_date,end_date,basic_rate_from,basic_rate_to,pay_range_desc,employer_trade_name,employer_business_name,worksite_city,worksite_state';
+  'active,case_number,job_title,job_duties,soc_title,begin_date,end_date,basic_rate_from,basic_rate_to,pay_range_desc,employer_trade_name,employer_business_name,worksite_city,worksite_state';
 
 const US_STATES: Record<string, string> = {
   AL: 'Alabama',
@@ -75,6 +75,8 @@ type JobTypeOption = 'H-2B' | 'H-2A' | 'all';
 interface DolRawJob {
   case_number?: string;
   job_title?: string;
+  job_duties?: string | null;
+  soc_title?: string | null;
   employer_business_name?: string | null;
   employer_trade_name?: string | null;
   worksite_city?: string | null;
@@ -89,6 +91,8 @@ interface DolRawJob {
 interface DolSampleJob {
   caseNumber: string;
   jobTitle: string;
+  jobDuties: string;
+  socTitle: string;
   employerName: string;
   city: string;
   state: string;
@@ -184,6 +188,8 @@ function mapSampleJobs(rawJobs: DolRawJob[]): DolSampleJob[] {
     return {
       caseNumber,
       jobTitle: (job.job_title ?? 'Seasonal Position').trim(),
+      jobDuties: (job.job_duties ?? '').trim(),
+      socTitle: (job.soc_title ?? '').trim(),
       employerName: (
         job.employer_trade_name ||
         job.employer_business_name ||

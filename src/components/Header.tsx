@@ -29,9 +29,16 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => onGoToStep(1)}
-          className="text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded-sm"
+          aria-label="Rota H-2 — voltar ao início"
+          className="group flex items-center gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
         >
-          Rota H-2
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-sm font-black tracking-tight text-white shadow-sm transition-transform group-hover:-translate-y-0.5">
+            H2
+          </span>
+          <span className="flex flex-col">
+            <span className="text-base font-extrabold tracking-tight text-slate-950">Rota H-2</span>
+            <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Trabalho sazonal nos EUA</span>
+          </span>
         </button>
 
         {/* Zone 2: Concise single-line navigation links */}

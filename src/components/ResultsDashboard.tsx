@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Printer, RotateCcw } from 'lucide-react';
+import { useLocalStorageState } from '../hooks/useLocalStorageState';
+import { ApplicationTracker, type TrackedOpportunity } from './ApplicationTracker';
 import {
   DURATION_OPTIONS,
   ENGLISH_OPTIONS,
@@ -10,6 +12,7 @@ import {
 import { calculateSeasonalityTimeline } from '../engine/matchingEngine';
 import type {
   CandidateKitState,
+  DolSampleJob,
   FunnelState,
   NicheMatch,
   SimulatorConfig,
@@ -45,6 +48,28 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
 }) => {
   const [confirmReset, setConfirmReset] = useState(false);
   const [selectedEtaCase, setSelectedEtaCase] = useState<string>('');
+  const [trackedOpportunities, setTrackedOpportunities] = useLocalStorageState<TrackedOpportunity[]>(
+    'rota_h2_applications_v1',
+    []
+  );
+
+  const handleSaveOpportunity = (job: DolSampleJob) => {
+    const now = new Date().toISOString();
+    const id = job.caseNumber || [job.jobTitle, job.employerName, job.city, job.state].join('|');
+    setTrackedOpportunities((current) => {
+      if (current.some((item) => item.id === id)) return current;
+      return [...current, { ...job, id, status: 'saved', notes: '', savedAt: now, updatedAt: now }];
+    });
+  };
+
+  const handleUpdateOpportunity = (id: string, patch: Partial<TrackedOpportunity>) => {
+    setTrackedOpportunities((current) =>
+      current.map((item) => item.id === id
+        ? { ...item, ...patch, updatedAt: new Date().toISOString() }
+        : item
+      )
+    );
+  };
 
   const topMatch = matches[0];
   const timeline = calculateSeasonalityTimeline(state.startWindow);
@@ -104,7 +129,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
               Painel de Diagnóstico e Oportunidades · SeasonalJobs.dol.gov
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">
-              Seu Plano Direcionado de Vagas Sazonais nos EUA
+              Seu mapa de oportunidades sazonais nos EUA
             </h1>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               Mapeamos seu perfil para os{' '}
@@ -170,7 +195,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
         {/* 4-Column Tabular KPI Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-slate-200">
           <div>
-            <div className="text-xs text-slate-500">Melhor compatibilidade</div>
+            <div className="text-xs text-slate-500">Aderência estimada</div>
             <div className="text-2xl font-mono tabular-nums font-bold text-emerald-700 mt-1">
               {topMatch ? `${topMatch.score}%` : '—'}
             </div>
@@ -256,10 +281,17 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
               }
               onSimulate={handleSimulateFromCard}
               onPickEtaCase={handlePickEtaCase}
+              onSaveOpportunity={handleSaveOpportunity}
             />
           ))}
         </div>
       </section>
+
+      <ApplicationTracker
+        opportunities={trackedOpportunities}
+        onUpdate={handleUpdateOpportunity}
+        onRemove={(id) => setTrackedOpportunities((current) => current.filter((item) => item.id !== id))}
+      />
 
       {/* SECTION 2: EARNINGS SIMULATOR */}
       <EarningsSimulator

@@ -90,6 +90,8 @@ export interface SeasonalNiche {
 export interface DolSampleJob {
   caseNumber: string;
   jobTitle: string;
+  jobDuties: string;
+  socTitle: string;
   employerName: string;
   city: string;
   state: string;
