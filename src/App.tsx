@@ -130,6 +130,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      {import.meta.env.VITE_STATIC_PREVIEW === 'true' && (
+        <div className="no-print border-b border-amber-300 bg-amber-50 px-4 py-3 text-center text-xs sm:text-sm text-amber-900">
+          Prévia no GitHub Pages: esta versão permite avaliar a interface e o fluxo. A consulta dinâmica de vagas do DOL depende do servidor do Google AI Studio e não funciona nesta hospedagem estática.
+        </div>
+      )}
+
       <Header
         viewMode={funnel.viewMode}
         currentStep={funnel.currentStep}
