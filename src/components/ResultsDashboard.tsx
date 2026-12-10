@@ -104,7 +104,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
               Painel de Diagnóstico e Oportunidades · SeasonalJobs.dol.gov
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">
-              Seu Plano Direcionado de Vagas Sazonais nos EUA
+              Seu mapa de oportunidades sazonais nos EUA
             </h1>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               Mapeamos seu perfil para os{' '}
@@ -170,7 +170,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
         {/* 4-Column Tabular KPI Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-slate-200">
           <div>
-            <div className="text-xs text-slate-500">Melhor compatibilidade</div>
+            <div className="text-xs text-slate-500">Aderência estimada</div>
             <div className="text-2xl font-mono tabular-nums font-bold text-emerald-700 mt-1">
               {topMatch ? `${topMatch.score}%` : '—'}
             </div>
