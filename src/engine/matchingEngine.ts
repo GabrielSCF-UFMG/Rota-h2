@@ -402,15 +402,13 @@ export function generateResumeBlockEn(
     (s) => `• ${s.resumeBulletEn}`
   );
 
-  const fallbackBullets = (topNiche?.coreDutiesEn ?? []).map((d) => `• ${d}`);
-  const combinedBullets =
-    skillBullets.length >= 3
-      ? skillBullets.slice(0, 5)
-      : [...skillBullets, ...fallbackBullets].slice(0, 5);
+  // Never present target-role duties as candidate experience. Only include skills
+  // the candidate explicitly selected in the profile.
+  const combinedBullets = skillBullets.slice(0, 5);
 
   const licenseBullet =
     state.driverLicense !== 'none'
-      ? `• Valid Brazilian Driver's License (${licLabelEn}) with clean safety record.`
+      ? `• Brazilian driver's license: ${licLabelEn}.`
       : null;
 
   const durationMonths = getDurationMonths(state.duration);
@@ -426,7 +424,9 @@ export function generateResumeBlockEn(
     `CORE QUALIFICATIONS & FIELD SKILLS`,
     ...combinedBullets,
     ...(licenseBullet ? [licenseBullet] : []),
-    `• Committed to strict OSHA safety compliance, punctuality, and completing the entire certified season.`,
+    ...(combinedBullets.length === 0
+      ? [`• Add specific, verifiable work experience and training relevant to the target role.`]
+      : []),
   ].join('\n');
 }
 
@@ -448,7 +448,7 @@ export function generateOutreachEmailEn(
   const skillsSentence =
     topSkills.length > 0
       ? `My practical strengths include ${topSkills.join(', ')}.`
-      : `I have strong hands-on operational discipline, physical stamina, and strict adherence to workplace safety.`;
+      : `I am interested in seasonal work and would welcome the opportunity to discuss how my background may fit your team's needs.`;
 
   const name = kit.fullName.trim() || '[Your Full Name]';
   const phone = kit.phoneWhatsapp.trim() || '[+55 WhatsApp / Phone]';
@@ -462,9 +462,9 @@ export function generateOutreachEmailEn(
     ``,
     `I am writing to apply for the seasonal ${roleTitle} position listed on SeasonalJobs.dol.gov under ETA Case #[INSERT CASE NUMBER].`,
     ``,
-    `I am based in ${city} with ${expLabelEn} of verified experience and ${engLabelEn} communication skills. ${skillsSentence} I am physically fit, punctual, and available to commit to the entire certified contract period${state.overtimePriority ? ', including overtime hours as required by your operation' : ''}.`,
+    `I am based in ${city} and have ${expLabelEn} of experience, with ${engLabelEn} communication skills. ${skillsSentence} I am interested in committing to the full certified contract period${state.overtimePriority ? ', including overtime hours as required by your operation' : ''}.`,
     ``,
-    `I hold a valid passport and am ready to schedule a brief phone or video interview at your convenience. My resume is attached/included below for your review.`,
+    `I would be glad to discuss the position and provide further details about my qualifications. I am available for a brief phone or video interview at your convenience. My resume is attached/included below for your review.`,
     ``,
     `Thank you for your time and consideration.`,
     ``,
