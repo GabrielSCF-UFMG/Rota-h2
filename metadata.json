@@ -1,0 +1,6 @@
+{
+  "name": "Rota H-2",
+  "description": "Funil inteligente de vagas sazonais nos EUA (H-2A e H-2B) com mapeamento de nichos, links diretos para o SeasonalJobs.dol.gov, simulador de ganhos em dólar e real e kit de candidatura em inglês.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
